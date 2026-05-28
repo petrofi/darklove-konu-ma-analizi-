@@ -40,7 +40,7 @@ function colorFromSpeaker(name) {
 // ——— Yardımcılar
 function tokenizeTR(text, STOPWORDS) {
   return text
-    .toLowerCase()
+    .toLocaleLowerCase("tr-TR")
     .replaceAll(/[.,!?;:\"'()\[\]{}<>…—\-_/\\`~^%$#@*&+=|0-9]/g, " ")
     .split(/\s+/)
     .filter(w => w && !STOPWORDS.has(w));
@@ -125,9 +125,15 @@ export default function ConversationAnalyzer() {
   }, []);
 
   const onFile = async (file) => {
+    const maxBytes = 1024 * 1024;
+    if (file.size > maxBytes) {
+      setErr("Dosya 1 MB'den küçük olmalıdır.");
+      return;
+    }
     const text = await file.text();
     setRaw(text);
     setFilename(file.name);
+    setErr("");
   };
 
   // ——— Grafikleri renklendirmek için veri hazırlığı
